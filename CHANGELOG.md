@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **CLI & runtime version sharing** (#37, #2): Changed `app.Version` from `const` to `var` for `-ldflags -X` injection and shared the version across CLI, proxy server, and upstream client via `internal/buildinfo`.
 - **Audit CLI resilience & config fallback** (#36, #7): `mcp-redoubt audit` warns on skipped malformed JSONL lines (and fails with `--strict`), honors `--config` → `audit_log_path` when `--file` is omitted, and defaults `--file` to `.redoubt/audit.jsonl`.
 - **OS-independent policy tool globs** (#38, #3): Replaced `filepath.Match` with `path.Match` in `internal/policy` and validated tool glob patterns fail-closed at startup in `Config.Validate` and `policy.NewEvaluator`.
+- **Config & policy hardening** (#35, #17): Rejected `max_tools <= 0` at startup, prevented policy rule `risk` values from downgrading inferred tool risk (`maxRisk`), and denied non-object JSON arguments (including `null`).
 
 ## [0.1.0] - 2026-11-30
 
